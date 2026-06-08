@@ -6,6 +6,7 @@ import LoadingSpinner from "./components/LoadingIndicator";
 import Pagination from "./components/Pagination";
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from 'react-hot-toast';
+import SearchFilter from "./components/Search/SearchFilter";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -15,6 +16,8 @@ function App() {
   const [selectedId, setSelectedId] = useState(null);
   const [editProduct, setEditProduct] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   const handleDelete = (id) => {
     setProducts(products.filter((p) => p.id !== id));
@@ -46,16 +49,34 @@ function App() {
       });
   }, []);
 
-  const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+  const categories = [...new Set(products.map((p) => p.category))];
+
+  const filteredProducts = products.filter((p) => {
+    const matchSearch = p.title.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchCat = selectedCategory === "all" || p.category === selectedCategory;
+    return matchSearch && matchCat;
+  });
+
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const currentProducts = products.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const currentProducts = filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
     <>
       <Toaster position="bottom-center" />
       <div className="app-wrapper">
         <div className="container">
-          <h1 className="page-title">Products</h1>
+
+          <div className="title-filter-row">
+            <h1 className="page-title">Products</h1>
+            {!loading && !editProduct && !selectedId && (
+              <SearchFilter
+                categories={categories}
+                onSearch={(val) => { setSearchTerm(val); setCurrentPage(1); }}
+                onFilter={(val) => { setSelectedCategory(val); setCurrentPage(1); }}
+              />
+            )}
+          </div>
 
           {editProduct ? (
             <EditPage
@@ -101,6 +122,7 @@ function App() {
               )}
             </>
           )}
+
         </div>
         <ScrollToTop />
       </div>

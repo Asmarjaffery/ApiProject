@@ -15,11 +15,20 @@ body {
   padding: 0 1.5rem;
 }
 
+.title-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
 .page-title {
   font-size: 1.5rem;
   font-weight: 700;
   color: #1f2937;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0; 
 }
 
 .product-grid {
@@ -37,6 +46,11 @@ body {
 @media (max-width: 768px) {
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .title-filter-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

@@ -1,0 +1,96 @@
+.searchFilterWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchInputWrapper {
+  position: relative;
+  width: 220px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInputWrapper input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background-color: #fff;
+  box-sizing: border-box;
+  color: #333;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.searchInputWrapper input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+.searchInputWrapper input::placeholder {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.selectWrapper {
+  position: relative;
+  width: 170px;
+}
+
+.selectWrapper::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #aaa;
+  pointer-events: none;
+}
+
+.selectWrapper select {
+  width: 100%;
+  padding: 10px 36px 10px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  appearance: none;
+  background-color: #fff;
+  cursor: pointer;
+  color: #333;
+  box-sizing: border-box;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  text-transform: capitalize;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.selectWrapper select:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+@media (max-width: 600px) {
+  .searchFilterWrapper {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .searchInputWrapper,
+  .selectWrapper {
+    width: 100%;
+  }
+}
